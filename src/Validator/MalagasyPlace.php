@@ -9,10 +9,11 @@ use Symfony\Component\Validator\Constraint;
 
 /**
  * The value is the code of a region, district, commune or fokontany of Madagascar (`MG11`,
- * `MG11102`, ...). Give `level` to accept only that level, e.g. a commune. `null` and `''` pass:
- * add `NotBlank` to require a value.
+ * `MG11102`, ...). Give `level` to accept only that level, e.g. a commune, and `within` to accept
+ * only the places below a code, e.g. the communes of a district. `null` and `''` pass: add
+ * `NotBlank` to require a value.
  *
- * Example: `#[MalagasyPlace(level: PlaceLevel::Commune)] public ?string $commune = null;`
+ * Example: `#[MalagasyPlace(level: PlaceLevel::Commune, within: 'MG11102')] public ?string $commune = null;`
  */
 #[\Attribute(\Attribute::TARGET_PROPERTY | \Attribute::TARGET_METHOD | \Attribute::IS_REPEATABLE)]
 final class MalagasyPlace extends Constraint
@@ -26,6 +27,7 @@ final class MalagasyPlace extends Constraint
     public string $districtMessage = 'This value is not a valid code of a Malagasy district.';
     public string $communeMessage = 'This value is not a valid code of a Malagasy commune.';
     public string $fokontanyMessage = 'This value is not a valid code of a Malagasy fokontany.';
+    public string $withinMessage = 'This value is not a valid code of a Malagasy place inside the chosen area.';
 
     /**
      * @param list<string>|null $groups
@@ -35,6 +37,7 @@ final class MalagasyPlace extends Constraint
         ?array $groups = null,
         mixed $payload = null,
         public ?PlaceLevel $level = null,
+        public ?string $within = null,
     ) {
         parent::__construct(null, $groups, $payload);
         $this->message = $message ?? $this->message;

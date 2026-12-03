@@ -4,14 +4,17 @@ declare(strict_types=1);
 
 namespace Mdgascar\MalagasyAddressBundle;
 
+use Mdgascar\MalagasyAddressBundle\Twig\MalagasyAddressTwigExtension;
 use Mdgascar\MalagasyAddressBundle\Validator\MalagasyPlaceValidator;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
 use Symfony\Component\HttpKernel\Bundle\AbstractBundle;
 use Symfony\Component\Validator\ConstraintValidator;
+use Twig\Extension\AbstractExtension;
 
 /**
- * Registers the `MalagasyPlace` validator when symfony/validator is installed.
+ * Registers the `MalagasyPlace` validator with symfony/validator and the `mg_place` Twig filter with
+ * twig/twig.
  */
 final class MalagasyAddressBundle extends AbstractBundle
 {
@@ -22,6 +25,9 @@ final class MalagasyAddressBundle extends AbstractBundle
     {
         if (class_exists(ConstraintValidator::class)) {
             $configurator->services()->set(MalagasyPlaceValidator::class)->tag('validator.constraint_validator');
+        }
+        if (class_exists(AbstractExtension::class)) {
+            $configurator->services()->set(MalagasyAddressTwigExtension::class)->tag('twig.extension');
         }
     }
 }

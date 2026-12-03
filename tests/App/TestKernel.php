@@ -7,6 +7,7 @@ namespace Mdgascar\MalagasyAddressBundle\Tests\App;
 use Mdgascar\MalagasyAddressBundle\MalagasyAddressBundle;
 use Symfony\Bundle\FrameworkBundle\FrameworkBundle;
 use Symfony\Bundle\FrameworkBundle\Kernel\MicroKernelTrait;
+use Symfony\Bundle\TwigBundle\TwigBundle;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
 use Symfony\Component\HttpKernel\Kernel;
 
@@ -27,6 +28,7 @@ final class TestKernel extends Kernel
     public function registerBundles(): iterable
     {
         yield new FrameworkBundle();
+        yield new TwigBundle();
         yield new MalagasyAddressBundle();
     }
 
@@ -54,5 +56,6 @@ final class TestKernel extends Kernel
             'validation' => ['enabled' => true],
             'translator' => ['enabled' => true, 'fallbacks' => ['en']],
         ]);
+        $container->extension('twig', ['strict_variables' => true]);
     }
 }

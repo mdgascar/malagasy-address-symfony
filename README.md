@@ -1,6 +1,6 @@
 # malagasy-address-symfony
 
-A Symfony validation constraint for the codes of the regions, districts, communes and fokontany of
+A Symfony validation constraint and Twig filter for the codes of the regions, districts, communes and fokontany of
 Madagascar, on top of [mdgascar/malagasy-address](https://github.com/mdgascar/malagasy-address-php).
 Symfony 7.4 and 8, PHP 8.3+.
 
@@ -28,8 +28,17 @@ final class Delivery
 }
 ```
 
-`MalagasyPlace` accepts the code of any level; give `level` to accept one. `null` and `''` pass: add
-`NotBlank` to require a value. Messages come in English and French.
+`MalagasyPlace` accepts the code of any level; give `level` to accept one, and `within` to accept only
+the places below a code (`#[MalagasyPlace(level: PlaceLevel::Commune, within: 'MG11102')]`). `null`
+and `''` pass: add `NotBlank` to require a value. Messages come in English and French.
+
+With `twig/twig`, the `mg_place` filter prints a place with its parents:
+
+```twig
+{{ user.commune|mg_place }} {# Ankadinandriana, Antananarivo Avaradrano, Analamanga #}
+```
+
+It takes a code or a `Place`, prints nothing for `null`, and throws for a code that is not a place.
 
 ## Data and licence
 

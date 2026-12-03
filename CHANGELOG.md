@@ -7,4 +7,6 @@ GitHub release; Packagist picks up the tag.
 ## 0.1.0
 
 The `MalagasyPlace` constraint for the code of a region, district, commune or fokontany, with
-English and French messages. Requires `mdgascar/malagasy-address ^0.1`.
+English and French messages, with `level` to accept one level and `within` to accept only the places
+below a code. With `twig/twig`, the `mg_place` filter prints a place with its parents. Requires
+`mdgascar/malagasy-address ^0.1`.
