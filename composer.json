@@ -1,0 +1,75 @@
+{
+    "name": "mdgascar/malagasy-address-symfony",
+    "description": "Symfony bundle: a validation constraint for the codes of the regions, districts, communes and fokontany of Madagascar.",
+    "type": "symfony-bundle",
+    "license": "MIT",
+    "keywords": [
+        "symfony",
+        "symfony-bundle",
+        "madagascar",
+        "malagasy",
+        "places",
+        "validation"
+    ],
+    "homepage": "https://github.com/mdgascar/malagasy-address-symfony",
+    "support": {
+        "issues": "https://github.com/mdgascar/malagasy-address-symfony/issues",
+        "source": "https://github.com/mdgascar/malagasy-address-symfony",
+        "security": "https://github.com/mdgascar/malagasy-address-symfony/security/policy"
+    },
+    "require": {
+        "php": ">=8.3",
+        "mdgascar/malagasy-address": "^0.1",
+        "symfony/dependency-injection": "^7.4 || ^8.0",
+        "symfony/http-kernel": "^7.4 || ^8.0"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.95",
+        "phpstan/phpstan": "^2.3",
+        "phpstan/phpstan-strict-rules": "^2.1",
+        "phpunit/phpunit": "^12.5 || ^13.4",
+        "povils/phpmnd": "^3.6",
+        "symfony/config": "^7.4 || ^8.0",
+        "symfony/filesystem": "^7.4 || ^8.0",
+        "symfony/framework-bundle": "^7.4 || ^8.0",
+        "symfony/translation": "^7.4 || ^8.0",
+        "symfony/validator": "^7.4 || ^8.0"
+    },
+    "suggest": {
+        "symfony/validator": "For the MalagasyPlace constraint"
+    },
+    "autoload": {
+        "psr-4": {
+            "Mdgascar\\MalagasyAddressBundle\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Mdgascar\\MalagasyAddressBundle\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "scripts": {
+        "test": [
+            "@putenv XDEBUG_MODE=coverage",
+            "phpunit --coverage-text=build/coverage.txt --coverage-clover=build/clover.xml",
+            "php tools/coverage/check.php build/clover.xml"
+        ],
+        "cs": "php-cs-fixer check --diff",
+        "cs-fix": "php-cs-fixer fix",
+        "stan": "phpstan analyse --no-progress",
+        "mnd": "phpmnd src tests translations tools --extensions=all --ignore-numbers=0,1,-1 --include-numeric-string",
+        "lint": [
+            "@composer validate --strict",
+            "@cs",
+            "@stan",
+            "@mnd",
+            "@style-check"
+        ],
+        "style-check": "php tools/style-check/check.php"
+    }
+}

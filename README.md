@@ -1,0 +1,43 @@
+# malagasy-address-symfony
+
+A Symfony validation constraint for the codes of the regions, districts, communes and fokontany of
+Madagascar, on top of [mdgascar/malagasy-address](https://github.com/mdgascar/malagasy-address-php).
+Symfony 7.4 and 8, PHP 8.3+.
+
+```sh
+composer require mdgascar/malagasy-address-symfony
+```
+
+Symfony Flex enables the bundle. Without Flex, add
+`Mdgascar\MalagasyAddressBundle\MalagasyAddressBundle::class => ['all' => true]` to
+`config/bundles.php`.
+
+```php
+use Mdgascar\MalagasyAddress\Places\PlaceLevel;
+use Mdgascar\MalagasyAddressBundle\Validator\MalagasyPlace;
+
+final class Delivery
+{
+    #[MalagasyPlace(level: PlaceLevel::Commune)]
+    public ?string $commune = null;
+
+    #[MalagasyPlace]
+    public ?string $place = null;
+}
+```
+
+`MalagasyPlace` accepts the code of any level; give `level` to accept one. `null` and `''` pass: add
+`NotBlank` to require a value. Messages come in English and French.
+
+## Data and licence
+
+The code is MIT. The place data comes from the OCHA COD-AB for Madagascar (CC BY-IGO): see the
+`NOTICE` of [malagasy-address-php](https://github.com/mdgascar/malagasy-address-php).
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+[MIT](LICENSE)
