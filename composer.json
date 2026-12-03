@@ -15,6 +15,7 @@
     "support": {
         "issues": "https://github.com/mdgascar/malagasy-address-symfony/issues",
         "source": "https://github.com/mdgascar/malagasy-address-symfony",
+        "docs": "https://mdgascar.github.io/malagasy-docs/docs/places/",
         "security": "https://github.com/mdgascar/malagasy-address-symfony/security/policy"
     },
     "require": {
