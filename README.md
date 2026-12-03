@@ -4,6 +4,8 @@ A Symfony validation constraint for the codes of the regions, districts, commune
 Madagascar, on top of [mdgascar/malagasy-address](https://github.com/mdgascar/malagasy-address-php).
 Symfony 7.4 and 8, PHP 8.3+.
 
+**Docs:** [mdgascar.github.io/malagasy-docs/docs/places](https://mdgascar.github.io/malagasy-docs/docs/places/).
+
 ```sh
 composer require mdgascar/malagasy-address-symfony
 ```
