@@ -1,6 +1,6 @@
 # malagasy-address-symfony
 
-A Symfony validation constraint and Twig filter for the codes of the regions, districts, communes and fokontany of
+A Symfony validation constraint, Twig filter and Doctrine type for the codes of the regions, districts, communes and fokontany of
 Madagascar, on top of [mdgascar/malagasy-address](https://github.com/mdgascar/malagasy-address-php).
 Symfony 7.4 and 8, PHP 8.3+.
 
@@ -39,6 +39,14 @@ With `twig/twig`, the `mg_place` filter prints a place with its parents:
 ```
 
 It takes a code or a `Place`, prints nothing for `null`, and throws for a code that is not a place.
+
+With Doctrine, the `mg_place` column type stores a place as its code and reads it back as a `Place`
+with its parents:
+
+```php
+#[ORM\Column(type: 'mg_place')]
+private ?Place $commune = null;
+```
 
 ## Data and licence
 

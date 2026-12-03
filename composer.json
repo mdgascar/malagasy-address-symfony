@@ -1,6 +1,6 @@
 {
     "name": "mdgascar/malagasy-address-symfony",
-    "description": "Symfony bundle: a validation constraint and a Twig filter for the codes of the regions, districts, communes and fokontany of Madagascar.",
+    "description": "Symfony bundle: a validation constraint, a Twig filter and a Doctrine type for the codes of the regions, districts, communes and fokontany of Madagascar.",
     "type": "symfony-bundle",
     "license": "MIT",
     "keywords": [
@@ -25,6 +25,8 @@
         "symfony/http-kernel": "^7.4 || ^8.0"
     },
     "require-dev": {
+        "doctrine/dbal": "^4.0",
+        "doctrine/doctrine-bundle": "^2.13 || ^3.0",
         "friendsofphp/php-cs-fixer": "^3.95",
         "phpstan/phpstan": "^2.3",
         "phpstan/phpstan-strict-rules": "^2.1",
@@ -40,7 +42,11 @@
     },
     "suggest": {
         "symfony/validator": "For the MalagasyPlace constraint",
-        "twig/twig": "For the mg_place filter"
+        "twig/twig": "For the mg_place filter",
+        "doctrine/doctrine-bundle": "For the mg_place Doctrine type (doctrine/dbal 4)"
+    },
+    "conflict": {
+        "doctrine/dbal": "<4.0"
     },
     "autoload": {
         "psr-4": {

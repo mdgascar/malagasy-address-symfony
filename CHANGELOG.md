@@ -8,5 +8,6 @@ GitHub release; Packagist picks up the tag.
 
 The `MalagasyPlace` constraint for the code of a region, district, commune or fokontany, with
 English and French messages, with `level` to accept one level and `within` to accept only the places
-below a code. With `twig/twig`, the `mg_place` filter prints a place with its parents. Requires
+below a code. With `twig/twig`, the `mg_place` filter prints a place with its parents. With Doctrine, the `mg_place` column type
+stores a place as its code. Requires
 `mdgascar/malagasy-address ^0.1`.
