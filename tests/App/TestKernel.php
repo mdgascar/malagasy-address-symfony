@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace Mdgascar\MalagasyAddressBundle\Tests\App;
 
+use Doctrine\Bundle\DoctrineBundle\DoctrineBundle;
 use Mdgascar\MalagasyAddressBundle\MalagasyAddressBundle;
 use Symfony\Bundle\FrameworkBundle\FrameworkBundle;
 use Symfony\Bundle\FrameworkBundle\Kernel\MicroKernelTrait;
+use Symfony\Bundle\TwigBundle\TwigBundle;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
 use Symfony\Component\HttpKernel\Kernel;
 
@@ -19,7 +21,7 @@ final class TestKernel extends Kernel
 
     private const string ENVIRONMENT = 'test';
 
-    public function __construct()
+    public function __construct(private readonly bool $withDoctrine = true)
     {
         parent::__construct(self::ENVIRONMENT, true);
     }
@@ -27,6 +29,10 @@ final class TestKernel extends Kernel
     public function registerBundles(): iterable
     {
         yield new FrameworkBundle();
+        yield new TwigBundle();
+        if ($this->withDoctrine) {
+            yield new DoctrineBundle();
+        }
         yield new MalagasyAddressBundle();
     }
 
@@ -37,7 +43,7 @@ final class TestKernel extends Kernel
 
     public function getCacheDir(): string
     {
-        return sys_get_temp_dir() . '/malagasy-address-symfony';
+        return sys_get_temp_dir() . '/malagasy-address-symfony/' . ($this->withDoctrine ? 'doctrine' : 'plain');
     }
 
     public function getLogDir(): string
@@ -54,5 +60,9 @@ final class TestKernel extends Kernel
             'validation' => ['enabled' => true],
             'translator' => ['enabled' => true, 'fallbacks' => ['en']],
         ]);
+        $container->extension('twig', ['strict_variables' => true]);
+        if ($this->withDoctrine) {
+            $container->extension('doctrine', ['dbal' => ['url' => 'sqlite:///:memory:']]);
+        }
     }
 }

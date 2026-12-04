@@ -18,6 +18,10 @@ final class PlaceValidatorTest extends KernelTestCase
 {
     private const string REGION_CODE = 'MG11';
     private const string COMMUNE_CODE = 'MG11102430';
+    private const string DISTRICT_CODE = 'MG11102';
+    private const string OTHER_DISTRICT_CODE = 'MG11103';
+    private const string WITHIN_MESSAGE = 'This value is not a valid code of a Malagasy place inside the chosen area.';
+    private const string WITHIN_MESSAGE_FR = 'Cette valeur n\'est pas un code de lieu malgache valide dans la zone choisie.';
     private const string UNKNOWN_PLACE_CODE = 'MG99';
     private const string NOT_A_CODE = 'abc';
     private const string CUSTOM_MESSAGE = 'Pick a real place.';
@@ -36,6 +40,12 @@ final class PlaceValidatorTest extends KernelTestCase
         yield 'place, empty' => [new MalagasyPlace(), '', true];
         yield 'commune, a commune' => [new MalagasyPlace(level: PlaceLevel::Commune), self::COMMUNE_CODE, true];
         yield 'commune, a region' => [new MalagasyPlace(level: PlaceLevel::Commune), self::REGION_CODE, false];
+        yield 'within, its commune' => [new MalagasyPlace(level: PlaceLevel::Commune, within: self::DISTRICT_CODE), self::COMMUNE_CODE, true];
+        yield 'within any level, its commune' => [new MalagasyPlace(within: self::DISTRICT_CODE), self::COMMUNE_CODE, true];
+        yield 'within, the place itself' => [new MalagasyPlace(within: self::DISTRICT_CODE), self::DISTRICT_CODE, false];
+        yield 'within, a region' => [new MalagasyPlace(within: self::DISTRICT_CODE), self::REGION_CODE, false];
+        yield 'within, another district' => [new MalagasyPlace(within: self::OTHER_DISTRICT_CODE), self::COMMUNE_CODE, false];
+        yield 'within, null' => [new MalagasyPlace(within: self::DISTRICT_CODE), null, true];
     }
 
     /**
@@ -76,6 +86,30 @@ final class PlaceValidatorTest extends KernelTestCase
     public function testEachLevelHasItsOwnMessage(PlaceLevel $level, string $message): void
     {
         self::assertSame($message, (new MalagasyPlace(level: $level))->messageFor($level));
+    }
+
+    public function testAPlaceOutsideTheAreaHasTheWithinMessage(): void
+    {
+        $violation = $this->validate(self::COMMUNE_CODE, new MalagasyPlace(within: self::OTHER_DISTRICT_CODE))->get(0);
+
+        self::assertSame(self::WITHIN_MESSAGE, $violation->getMessage());
+        self::assertSame(MalagasyPlace::INVALID_ERROR, $violation->getCode());
+    }
+
+    public function testAnUnknownCodeKeepsTheLevelMessageEvenWithAnArea(): void
+    {
+        $violation = $this->validate(self::UNKNOWN_PLACE_CODE, new MalagasyPlace(level: PlaceLevel::Commune, within: self::DISTRICT_CODE))->get(0);
+
+        self::assertSame('This value is not a valid code of a Malagasy commune.', $violation->getMessage());
+    }
+
+    public function testTheWithinMessageIsTranslatedToFrench(): void
+    {
+        $container = $this->boot();
+        $this->service($container, LocaleSwitcher::class)->setLocale(self::FRENCH);
+        $violations = $this->service($container, ValidatorInterface::class)->validate(self::COMMUNE_CODE, new MalagasyPlace(within: self::OTHER_DISTRICT_CODE));
+
+        self::assertSame(self::WITHIN_MESSAGE_FR, $violations->get(0)->getMessage());
     }
 
     public function testACustomMessageReplacesTheDefault(): void
